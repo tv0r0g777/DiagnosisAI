@@ -1,0 +1,15 @@
+digraph G {
+ graph [bgcolor="white",pad="0.25",ranksep="0.55",nodesep="0.35"];
+ node [shape=box,style="rounded,filled",fillcolor="#f1f5f8",color="#60798d",fontname="DejaVu Sans",fontsize=11,margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans",fontsize=9,color="#506b80"];
+ input [label="Пользовательский интерфейс\nApplication / Tkinter"];
+ valid [label="Проверка температуры\nи подготовка признаков"];
+ engine [label="Машина вывода\nInferenceEngine.analyse"];
+ kb [label="Адаптер базы знаний\nKnowledgeBase / SPARQL"];
+ owl [label="Онтология OWL\nRDF/XML"];
+ rules [label="Условия И / ИЛИ / НЕ\nrules.json"];
+ result [label="Ранжирование и объяснение\nResult.display"];
+ input -> valid;valid -> engine;valid -> input [label="Ошибка",constraint=false];owl -> kb;rules -> kb;kb -> engine [label="Правила"];
+ engine -> result;result -> input [label="Вывод",constraint=false];
+ {rank=same;engine;kb}
+}

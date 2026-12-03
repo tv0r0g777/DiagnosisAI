@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dx="https://example.org/diagnosis-ai#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#БольВГорле">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Боль в горле</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#кодПравила">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Результат_COVID19_Пример_01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <dx:предполагаетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_COVID19"/>
+    <dx:баллСоответствия rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</dx:баллСоответствия>
+    <dx:пояснениеРезультата rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R7, R8</dx:пояснениеРезультата>
+    <dx:статусРезультата rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Искусственный пример</dx:статусРезультата>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#ПотеряОбоняния"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#имеетСимптом">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Пациент"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Пациент_Пример_01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Пациент"/>
+    <dx:значениеТемпературы rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">38.0</dx:значениеТемпературы>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#ГоловнаяБоль"/>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#БольВМышцах"/>
+    <dx:имеетСимптом rdf:resource="https://example.org/diagnosis-ai#ПотеряОбоняния"/>
+    <dx:имеетРезультат rdf:resource="https://example.org/diagnosis-ai#Результат_COVID19_Пример_01"/>
+    <dx:имеетРезультат rdf:resource="https://example.org/diagnosis-ai#Результат_Грипп_Пример_01"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#имеетРезультат">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Пациент"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#пояснениеРезультата">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#оцениваетЗаболевание">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#статусРезультата">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#названиеЗаболевания">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R1">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R1</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кашель и насморк.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_ОРВИ"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Пациент">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="ru">Пациент</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Слабость">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Слабость</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Заболевание_COVID19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#COVID19"/>
+    <dx:названиеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">COVID-19</dx:названиеЗаболевания>
+    <dx:описаниеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Учебная категория COVID-19</dx:описаниеЗаболевания>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#ПотеряОбоняния"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#ПравилоДиагностики">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="ru">ПравилоДиагностики</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Заболевание_Грипп">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Грипп"/>
+    <dx:названиеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Грипп</dx:названиеЗаболевания>
+    <dx:описаниеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Учебная категория Грипп</dx:описаниеЗаболевания>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#БольВМышцах"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Озноб"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#ГоловнаяБоль"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#РезультатДиагностики">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="ru">РезультатДиагностики</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R2</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кашель, насморк и боль в горле.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_ОРВИ"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#БольВГорле"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R6</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Температура от 37,5 °C, боль в горле и кашель или насморк.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_Ангина"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#БольВГорле"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R8</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Потеря обоняния, температура от 37,5 °C и слабость.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_COVID19"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПотеряОбоняния"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R4</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Температура от 37,5 °C, кашель, головная боль и слабость.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_Грипп"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ГоловнаяБоль"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#COVID19">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/diagnosis-ai#РеспираторноеЗаболевание"/>
+    <rdfs:label xml:lang="ru">COVID19</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Заболевание_ОРВИ">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ОРВИ"/>
+    <dx:названиеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ОРВИ</dx:названиеЗаболевания>
+    <dx:описаниеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Учебная категория ОРВИ</dx:описаниеЗаболевания>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#БольВГорле"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Результат_Грипп_Пример_01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <dx:предполагаетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_Грипп"/>
+    <dx:баллСоответствия rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</dx:баллСоответствия>
+    <dx:пояснениеРезультата rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R4</dx:пояснениеРезультата>
+    <dx:статусРезультата rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Искусственный пример</dx:статусРезультата>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#ГоловнаяБоль"/>
+    <dx:основанНаСимптоме rdf:resource="https://example.org/diagnosis-ai#Слабость"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Ангина">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/diagnosis-ai#РеспираторноеЗаболевание"/>
+    <rdfs:label xml:lang="ru">Ангина</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#используетСимптом">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#весПравила">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#ПовышеннаяТемпература">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Повышенная температура</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R7</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Потеря обоняния и кашель.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_COVID19"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПотеряОбоняния"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R5</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Температура от 37,5 °C, боль в горле, отсутствие кашля и насморка.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_Ангина"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#БольВГорле"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Заболевание_Ангина">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Ангина"/>
+    <dx:названиеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ангина</dx:названиеЗаболевания>
+    <dx:описаниеЗаболевания rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Учебная категория Ангина</dx:описаниеЗаболевания>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#БольВГорле"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Кашель"/>
+    <dx:характеризуетсяСимптомом rdf:resource="https://example.org/diagnosis-ai#Насморк"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Грипп">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/diagnosis-ai#РеспираторноеЗаболевание"/>
+    <rdfs:label xml:lang="ru">Грипп</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R3">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R3</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Температура от 37,5 °C, озноб и боль в мышцах.</dx:текстУсловия>
+    <dx:оцениваетЗаболевание rdf:resource="https://example.org/diagnosis-ai#Заболевание_Грипп"/>
+    <dx:весПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</dx:весПравила>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#БольВМышцах"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#ПовышеннаяТемпература"/>
+    <dx:используетСимптом rdf:resource="https://example.org/diagnosis-ai#Озноб"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R9">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R9</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Несколько кандидатов имеют одинаковый максимальный балл.</dx:текстУсловия>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#основанНаСимптоме">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#предполагаетЗаболевание">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#характеризуетсяСимптомом">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+    <rdfs:range rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#ГоловнаяБоль">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Головная боль</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <rdfs:comment>Учебная модель по ЛР 2–3. Не клиническая система.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Заболевание">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="ru">Заболевание</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Озноб">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Озноб</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Симптом">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    <rdfs:label xml:lang="ru">Симптом</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#ПотеряОбоняния">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Потеря обоняния</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Правило_R10">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <dx:кодПравила rdf:datatype="http://www.w3.org/2001/XMLSchema#string">R10</dx:кодПравила>
+    <dx:текстУсловия rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ни одно балльное правило не сработало.</dx:текстУсловия>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#БольВМышцах">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Боль в мышцах</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Насморк">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Насморк</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#ОРВИ">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/diagnosis-ai#РеспираторноеЗаболевание"/>
+    <rdfs:label xml:lang="ru">ОРВИ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#описаниеЗаболевания">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#Кашель">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <dx:имяСимптома rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Кашель</dx:имяСимптома>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#РеспираторноеЗаболевание">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="https://example.org/diagnosis-ai#Заболевание"/>
+    <rdfs:label xml:lang="ru">РеспираторноеЗаболевание</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#значениеТемпературы">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Пациент"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#текстУсловия">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#ПравилоДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#имяСимптома">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#Симптом"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/diagnosis-ai#баллСоответствия">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://example.org/diagnosis-ai#РезультатДиагностики"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,87 @@
+{
+  "R1": {
+    "all": [
+      "cough",
+      "runny_nose"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R2": {
+    "all": [
+      "cough",
+      "runny_nose",
+      "sore_throat"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R3": {
+    "all": [
+      "fever",
+      "chills",
+      "muscle_pain"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R4": {
+    "all": [
+      "fever",
+      "cough",
+      "headache",
+      "weakness"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R5": {
+    "all": [
+      "fever",
+      "sore_throat"
+    ],
+    "any": [],
+    "none": [
+      "cough",
+      "runny_nose"
+    ]
+  },
+  "R6": {
+    "all": [
+      "fever",
+      "sore_throat"
+    ],
+    "any": [
+      "cough",
+      "runny_nose"
+    ],
+    "none": []
+  },
+  "R7": {
+    "all": [
+      "loss_smell",
+      "cough"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R8": {
+    "all": [
+      "loss_smell",
+      "fever",
+      "weakness"
+    ],
+    "any": [],
+    "none": []
+  },
+  "R9": {
+    "all": [],
+    "any": [],
+    "none": []
+  },
+  "R10": {
+    "all": [],
+    "any": [],
+    "none": []
+  }
+}

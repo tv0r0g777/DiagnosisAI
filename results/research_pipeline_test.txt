@@ -1,0 +1,14 @@
+test_catalogue (__main__.ResearchTests.test_catalogue) ... ok
+test_new_endpoints (__main__.ResearchTests.test_new_endpoints) ... 127.0.0.1 - - [30/Nov/2026 23:55:05] "GET /api/database HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 23:55:05] "GET /api/research HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 23:55:05] "GET / HTTP/1.1" 200 -
+ok
+test_training_fixture (__main__.ResearchTests.test_training_fixture) ... Обучение: Baseline
+Обучение: Random Forest
+Обучение: MLP
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.276s
+
+OK

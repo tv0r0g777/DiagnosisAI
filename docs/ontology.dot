@@ -1,0 +1,10 @@
+digraph G {
+ graph [bgcolor="white",pad="0.2",ranksep="0.5",nodesep="0.25"];
+ node [shape=box,style="rounded,filled",fillcolor="#f1f5f8",color="#60798d",fontname="DejaVu Sans",fontsize=10];
+ edge [color="#506b80",dir=back,arrowtail=empty];
+ thing [label="owl:Thing"];
+ patient [label="Пациент"];disease [label="Заболевание"];symptom [label="Симптом"];rule [label="ПравилоДиагностики"];result [label="РезультатДиагностики"];
+ respiratory [label="РеспираторноеЗаболевание"];
+ arvi [label="ОРВИ"];flu [label="Грипп"];angina [label="Ангина"];covid [label="COVID19"];
+ thing -> {patient disease symptom rule result};disease -> respiratory;respiratory -> {arvi flu angina covid};
+}

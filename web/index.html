@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiagnosisAI — экспертная система</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg: #0b1220;
+    --side: #101a2b;
+    --panel: #131f30;
+    --line: #26384c;
+    --text: #eff5fc;
+    --muted: #9aafc7;
+    --accent: #51d5ba;
+    --blue: #77aaff;
+    --amber: #eac18a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 'Segoe UI', Arial, sans-serif;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+aside {
+    width: 242px;
+    position: fixed;
+    inset: 0 auto 0 0;
+    background: var(--side);
+    border-right: 1px solid var(--line);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: #1a3b43;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 23px;
+}
+
+.sub {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin: 16px 0 36px;
+}
+
+nav button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    padding: 13px 15px;
+    border-radius: 9px;
+    margin-bottom: 8px;
+}
+
+nav button:hover,
+nav button.active {
+    background: #20374a;
+    color: var(--text);
+}
+
+nav button.active {
+    box-shadow: inset 3px 0 var(--accent);
+}
+
+.footer {
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.footer b {
+    color: var(--text);
+}
+
+main {
+    margin-left: 242px;
+    padding: 32px 38px;
+    max-width: 1800px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 9px 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+h3 {
+    font-size: 16px;
+    margin: 0 0 9px;
+}
+
+p {
+    color: var(--muted);
+    margin: 7px 0 16px;
+}
+
+.status {
+    border: 1px solid #28544e;
+    background: #15332f;
+    color: var(--accent);
+    border-radius: 24px;
+    padding: 8px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.notice {
+    border-left: 3px solid var(--amber);
+    background: #262a32;
+    padding: 12px 16px;
+    color: #e5cda9;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.stats {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 20px 0;
+}
+
+.stat, .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.stat {
+    padding: 17px 20px;
+}
+
+.label, .muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.num {
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.2;
+    margin: 7px 0;
+    color: var(--accent);
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.workspace {
+    grid-template-columns:
+        minmax(320px, .9fr)
+        minmax(390px, 1.1fr);
+    align-items: start;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.spread {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.step {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.field {
+    width: 100%;
+    background: #0e1929;
+    border: 1px solid #39526d;
+    border-radius: 9px;
+    padding: 12px;
+    color: var(--text);
+    margin: 8px 0 3px;
+}
+
+.symptoms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 13px 0 18px;
+}
+
+.sym {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    background: #18283a;
+    border: 1px solid #31435b;
+    padding: 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    min-height: 53px;
+}
+
+.sym:has(input:checked) {
+    background: #173d3c;
+    border-color: #49b6a3;
+    color: #b9fae9;
+}
+
+.sym input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.btn {
+    border: 1px solid #354b62;
+    background: #22344b;
+    color: var(--text);
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.primary {
+    background: #46c9b0;
+    color: #09251e;
+    border-color: #46c9b0;
+}
+
+.primary:hover {
+    background: #74e4ce;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 10px 0 20px;
+}
+
+.examples .btn {
+    font-size: 12px;
+    padding: 7px 10px;
+}
+
+.error {
+    color: #ffb4b4;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.result-head {
+    padding: 15px;
+    background: #102b32;
+    border: 1px solid #24504c;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.result-head strong {
+    display: block;
+    font-size: 23px;
+    margin-top: 3px;
+}
+
+.score {
+    margin: 13px 0;
+}
+
+.track {
+    height: 9px;
+    background: #26374c;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 8px;
+    background: var(--blue);
+}
+
+.score.leader .fill {
+    background: var(--accent);
+}
+
+.rule {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.pill {
+    display: inline-block;
+    font-size: 12px;
+    border: 1px solid #395d68;
+    border-radius: 6px;
+    padding: 2px 6px;
+    color: var(--accent);
+    margin-right: 7px;
+}
+
+.empty {
+    padding: 35px 20px;
+    border: 1px dashed #3a4b60;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.section-gap {
+    margin-top: 17px;
+}
+
+.two {
+    grid-template-columns: 1fr 1fr;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 9px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+th {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.wrap {
+    overflow: auto;
+}
+
+.diagram {
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    display: block;
+}
+
+.flow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin: 20px auto;
+}
+
+.node {
+    background: #1b3245;
+    border: 1px solid #33586a;
+    border-radius: 9px;
+    width: 95%;
+    padding: 14px;
+    text-align: center;
+}
+
+.arrow {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.green {
+    color: var(--accent);
+}
+
+.test-row {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding: 9px 0;
+    gap: 15px;
+}
+
+a {
+    color: var(--blue);
+}
+
+/* Обновлённая аналитика машинного обучения */
+
+.research-stats {
+    grid-template-columns:
+        repeat(auto-fit, minmax(155px, 1fr));
+}
+
+.heat td:not(:first-child) {
+    text-align: center;
+    font-weight: 650;
+    border: 3px solid var(--panel);
+    border-radius: 8px;
+}
+
+.ml-flow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.ml-node {
+    border: 1px solid #33586a;
+    background: #1b3245;
+    padding: 16px;
+    border-radius: 9px;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+}
+
+.card svg {
+    width: 100%;
+    max-height: 300px;
+    display: block;
+}
+
+@media (max-width: 1100px) {
+    main {
+        padding: 25px;
+        margin-left: 205px;
+    }
+
+    aside {
+        width: 205px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    aside {
+        position: relative;
+        width: auto;
+        padding: 16px;
+    }
+
+    .sub, .footer {
+        display: none;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 15px;
+    }
+
+    nav button {
+        width: auto;
+        padding: 9px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .two, .symptoms, .workspace {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- БОКОВОЕ МЕНЮ -->
+
+<aside>
+
+    <div class="brand">
+        <div class="mark">✚</div>
+        DiagnosisAI
+    </div>
+
+    <div class="sub">
+        Гибридная система · 2.0
+    </div>
+
+    <nav>
+        <button class="active" data-page="analysis">
+            ◈　Анализ симптомов
+        </button>
+
+        <button data-page="knowledge">
+            ▤　База знаний
+        </button>
+
+        <button data-page="database">
+            ▦　База данных
+        </button>
+
+        <button data-page="research">
+            ◉　Машинное обучение
+        </button>
+
+        <button data-page="architecture">
+            ⌘　Архитектура
+        </button>
+
+        <button data-page="testing">
+            ▥　Испытания
+        </button>
+    </nav>
+
+    <div class="footer">
+        <b>Курсовой проект · 2026</b>
+        <br>
+        Яшков П. А. · ИИ-26
+        <br>
+        БрГТУ
+        <br><br>
+        Python / OWL / SQLite / ML
+        <br>
+        Учебная система · не диагноз
+    </div>
+
+</aside>
+
+<main>
+
+    <!-- ЗАГОЛОВОК -->
+
+    <header class="header">
+
+        <div>
+            <div class="eyebrow">
+                Исследовательская панель / Hybrid Edition
+            </div>
+
+            <h1>Диагностика по симптомам</h1>
+
+            <p>
+                Онтология, продукционные правила
+                и исследовательская аналитика машинного обучения
+            </p>
+        </div>
+
+        <div id="status" class="status">
+            Загрузка базы знаний…
+        </div>
+
+    </header>
+
+
+    <!-- РАЗДЕЛ 1. АНАЛИЗ СИМПТОМОВ -->
+
+    <section class="page active" id="analysis">
+
+        <div class="grid stats" id="stats"></div>
+
+        <div class="grid workspace">
+
+            <div class="card">
+
+                <div class="step">
+                    01 / Входные данные
+                </div>
+
+                <h2>Учебный сценарий</h2>
+
+                <p>
+                    Задайте признаки или выберите
+                    демонстрационный сценарий.
+                </p>
+
+                <div class="examples" id="examples"></div>
+
+                <form id="form">
+
+                    <label for="temperature">
+                        Температура тела, °C
+                    </label>
+
+                    <input
+                        id="temperature"
+                        class="field"
+                        inputmode="decimal"
+                        placeholder="Например, 38,0"
+                        autocomplete="off"
+                    >
+
+                    <div class="muted">
+                        Технический диапазон модели: 30–45 °C
+                    </div>
+
+                    <div class="spread section-gap">
+                        <h3>Признаки</h3>
+
+                        <span class="muted" id="count">
+                            0 выбрано
+                        </span>
+                    </div>
+
+                    <div id="symptoms" class="symptoms"></div>
+
+                    <div class="muted">
+                        Снятый флажок означает отсутствие признака.
+                    </div>
+
+                    <div
+                        id="error"
+                        class="error"
+                        role="alert"
+                    ></div>
+
+                    <div class="row">
+
+                        <button
+                            id="submit"
+                            type="submit"
+                            class="btn primary"
+                        >
+                            Выполнить анализ →
+                        </button>
+
+                        <button
+                            id="clear"
+                            type="button"
+                            class="btn"
+                        >
+                            Очистить
+                        </button>
+
+                    </div>
+
+                    <p class="muted">
+                        Учебная модель · не медицинский диагноз.
+                    </p>
+
+                </form>
+            </div>
+
+            <div class="card">
+
+                <div class="step">
+                    02 / Логический вывод
+                </div>
+
+                <h2>Результат анализа</h2>
+
+                <div id="result" aria-live="polite">
+
+                    <div class="empty">
+                        Выберите учебный сценарий.
+                        <br>
+                        Здесь появятся условные баллы
+                        и объяснение вывода.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- РАЗДЕЛ 2. БАЗА ЗНАНИЙ -->
+
+    <section class="page" id="knowledge">
+
+        <div class="grid stats" id="knowledgeStats"></div>
+
+        <div class="card">
+
+            <h2>Продукционные правила R1–R10</h2>
+
+            <p>
+                OWL хранит понятия и связи;
+                JSON задаёт логические условия И / ИЛИ / НЕ.
+                R9 и R10 управляют итогом, не начисляя баллы.
+            </p>
+
+            <div class="wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Правило</th>
+                            <th>Категория</th>
+                            <th>Условие</th>
+                            <th>Вес</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rules"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card section-gap">
+
+            <h2>Схема онтологии</h2>
+
+            <p>
+                Концептуальные связи и классы базы знаний.
+            </p>
+
+            <img
+                class="diagram"
+                src="/ontology.png"
+                alt="Схема онтологии"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- РАЗДЕЛ 3. БАЗА ДАННЫХ -->
+
+    <section class="page" id="database">
+
+        <div class="grid stats" id="dbStats"></div>
+
+        <div class="card">
+
+            <div class="step">
+                SQLITE / КАТАЛОГ
+            </div>
+
+            <h2>База заболеваний</h2>
+
+            <p>
+                Категории исходной онтологии,
+                связанные с правилами R1–R10.
+            </p>
+
+            <div class="wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Правил</th>
+                            <th>Справочное описание</th>
+                            <th>Источник</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dbDiseases"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <div class="card section-gap">
+
+            <h2>Исследовательские данные</h2>
+
+            <p id="dbNote"></p>
+
+            <div class="wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Период</th>
+                            <th>Дата</th>
+                            <th>Кашель</th>
+                            <th>Лихорадка</th>
+                            <th>Горло</th>
+                            <th>Одышка</th>
+                            <th>Голова</th>
+                            <th>Тест</th>
+                            <th>Число записей</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="dbRows"></tbody>
+
+                </table>
+
+            </div>
+
+            <p class="muted">
+                Хранятся агрегированные группы без персональных
+                идентификаторов. 0 — признак не отмечен,
+                1 — отмечен.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- РАЗДЕЛ 4. МАШИННОЕ ОБУЧЕНИЕ -->
+
+    <section class="page" id="research">
+
+        <div class="card">
+
+            <div class="step">
+                ML LAB / HISTORICAL BENCHMARK
+            </div>
+
+            <h2>
+                Классификация результатов тестирования COVID-19
+            </h2>
+
+            <p>
+                Отдельный исследовательский эксперимент
+                на исторических данных. Пять бинарных признаков;
+                два класса — положительный и отрицательный тест.
+                С четырьмя категориями экспертной системы
+                эти классы не отождествляются.
+            </p>
+
+            <div class="row">
+
+                <a
+                    href="https://github.com/nshomron/covidpred"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Открытый датасет ↗
+                </a>
+
+                <a
+                    href="https://doi.org/10.1038/s41746-020-00372-6"
+                    target="_blank"
+                    rel="noopener"
+                >
+                    Научная публикация ↗
+                </a>
+
+                <button
+                    class="btn"
+                    onclick="researchPage()"
+                >
+                    Обновить результаты
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="researchBody" class="section-gap"></div>
+
+    </section>
+
+
+    <!-- РАЗДЕЛ 5. АРХИТЕКТУРА -->
+
+    <section class="page" id="architecture">
+
+        <div class="grid two">
+
+            <div class="card">
+
+                <h2>Пайплайн экспертной системы</h2>
+
+                <div class="flow">
+
+                    <div class="node">
+                        HTML / CSS / JavaScript
+                        <br>
+                        Ввод искусственного сценария
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Локальный HTTP API · Python
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Проверка данных и выделение признаков
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        InferenceEngine
+                        <br>
+                        OWL + SPARQL + JSON
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Условные баллы и объяснение правил
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Визуализация результата в браузере
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Компоненты проекта</h2>
+
+                <h3>main.py</h3>
+                <p>Локальный HTTP-сервер и API.</p>
+
+                <h3>engine.py</h3>
+                <p>
+                    Сопоставление правил, ранжирование,
+                    разрешение равенства.
+                </p>
+
+                <h3>knowledge_base.py</h3>
+                <p>
+                    Чтение OWL, SPARQL-запросы
+                    и проверка согласованности с JSON.
+                </p>
+
+                <h3>web/index.html</h3>
+                <p>Интерактивная исследовательская панель.</p>
+
+                <h3>Параллельный исследовательский контур</h3>
+
+                <div class="flow">
+
+                    <div class="node">
+                        Исторические записи / COVID-19
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Очистка · хронологическое разделение
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Baseline · Random Forest · MLP
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="node">
+                        Метрики · SQLite · аналитика
+                    </div>
+
+                </div>
+
+                <h3>research.py / train_research.py</h3>
+
+                <p>
+                    SQLite, импорт исторических данных
+                    и сравнение MLP, Random Forest
+                    и базового классификатора.
+                </p>
+
+                <h3>app.py</h3>
+                <p>Исходный Tkinter-интерфейс из лабораторных.</p>
+
+                <h3>run_tests.py / test_web.py</h3>
+                <p>
+                    Проверки исходного приложения и веб-API.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- РАЗДЕЛ 6. ИСПЫТАНИЯ -->
+
+    <section class="page" id="testing">
+
+        <div id="tests">
+
+            <div class="card">
+                Загрузка отчёта…
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+// =============================================
+// ОБЩИЕ ФУНКЦИИ
+// =============================================
+
+const $ = id => document.getElementById(id);
+
+let info = null;
+let busy = false;
+
+const el = (tag, text, cls) => {
+
+    const e = document.createElement(tag);
+
+    if (text !== undefined) {
+        e.textContent = text;
+    }
+
+    if (cls) {
+        e.className = cls;
+    }
+
+    return e;
+};
+
+
+function stat(title, value, sub) {
+
+    const d = el('div', undefined, 'stat');
+
+    d.append(
+        el('div', title, 'label'),
+        el('div', value, 'num'),
+        el('div', sub, 'muted')
+    );
+
+    return d;
+}
+
+
+async function request(url, opts) {
+
+    const r = await fetch(url, opts);
+    const data = await r.json();
+
+    if (!r.ok) {
+        throw Error(data.error || 'Ошибка сервера');
+    }
+
+    return data;
+}
+
+
+function selected() {
+
+    return [
+        ...document.querySelectorAll('#symptoms input:checked')
+    ].map(e => e.value);
+}
+
+
+function count() {
+
+    $('count').textContent =
+        selected().length + ' из 8 выбрано';
+}
+
+
+function tableRow(root, values) {
+
+    const tr = el('tr');
+
+    for (const v of values) {
+        tr.append(el('td', v));
+    }
+
+    root.append(tr);
+}
+
+
+// =============================================
+// АНАЛИЗ СИМПТОМОВ
+// =============================================
+
+function resetResult() {
+
+    $('result').replaceChildren(
+        el(
+            'div',
+            'Выберите учебный сценарий. '
+            + 'Здесь появятся условные баллы '
+            + 'и объяснение вывода.',
+            'empty'
+        )
+    );
+
+    $('error').textContent = '';
+}
+
+
+function render(data) {
+
+    const out = $('result');
+
+    out.replaceChildren();
+
+    const head = el(
+        'div',
+        undefined,
+        'result-head'
+    );
+
+    let status;
+
+    if (data.status === 'R10') {
+
+        status = 'R10 · Недостаточно данных';
+
+    } else if (data.status === 'R9') {
+
+        status = 'R9 · Равенство баллов';
+
+    } else {
+
+        status = 'Совпадение учебных правил';
+    }
+
+    head.append(
+        el('div', status, 'muted'),
+
+        el(
+            'strong',
+            data.leaders.length
+                ? data.leaders.join(' · ')
+                : 'Нет совпадений'
+        )
+    );
+
+    out.append(head);
+
+    out.append(
+        el('h3', 'Условные баллы по категориям')
+    );
+
+    const max = Math.max(
+        1,
+        ...data.candidates.map(c => c.score)
+    );
+
+    for (const cat of info.categories) {
+
+        const c = data.candidates.find(
+            c => c.title === cat
+        );
+
+        const score = c?.score || 0;
+
+        const box = el(
+            'div',
+            undefined,
+            'score'
+            + (
+                data.leaders.includes(cat)
+                    ? ' leader'
+                    : ''
+            )
+        );
+
+        const line = el(
+            'div',
+            undefined,
+            'spread'
+        );
+
+        line.append(
+            el('span', cat),
+            el('strong', score + ' балл.')
+        );
+
+        const track = el(
+            'div',
+            undefined,
+            'track'
+        );
+
+        const fill = el(
+            'div',
+            undefined,
+            'fill'
+        );
+
+        fill.style.width =
+            score / max * 100 + '%';
+
+        track.append(fill);
+
+        box.append(line, track);
+        out.append(box);
+    }
+
+    out.append(
+        el(
+            'p',
+            'Длина полосы относительна максимальному '
+            + 'баллу сценария; это не вероятность.',
+            'muted'
+        )
+    );
+
+    out.append(
+        el('h3', 'Объяснение логического вывода')
+    );
+
+    for (const c of data.candidates) {
+
+        for (const m of c.matches) {
+
+            const d = el(
+                'div',
+                undefined,
+                'rule'
+            );
+
+            const top = el('div');
+
+            top.append(
+                el(
+                    'span',
+                    m.code + ' / +' + m.weight,
+                    'pill'
+                ),
+
+                el('strong', c.title)
+            );
+
+            d.append(
+                top,
+                el('div', m.condition),
+                el(
+                    'div',
+                    m.names.join(' · '),
+                    'muted'
+                )
+            );
+
+            out.append(d);
+        }
+    }
+
+    if (!data.candidates.length) {
+
+        out.append(
+            el(
+                'p',
+                'Ни одно правило начисления баллов '
+                + 'не сработало.'
+            )
+        );
+    }
+
+    out.append(
+        el(
+            'p',
+            'Учебная модель · не медицинский диагноз.',
+            'muted'
+        )
+    );
+}
+
+
+async function analyse() {
+
+    if (busy) {
+        return;
+    }
+
+    busy = true;
+
+    $('submit').disabled = true;
+    $('clear').disabled = true;
+
+    document.querySelectorAll(
+        '#form input,#examples button'
+    ).forEach(e => e.disabled = true);
+
+    $('error').textContent = '';
+
+    $('result').replaceChildren(
+        el(
+            'div',
+            'Выполняется логический вывод…',
+            'empty'
+        )
+    );
+
+    try {
+
+        const data = await request(
+            '/api/analyse',
+            {
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    temperature: $('temperature').value,
+                    selected: selected()
+                })
+            }
+        );
+
+        render(data);
+
+    } catch (e) {
+
+        resetResult();
+
+        $('error').textContent = e.message;
+
+    } finally {
+
+        busy = false;
+
+        $('submit').disabled = false;
+        $('clear').disabled = false;
+
+        document.querySelectorAll(
+            '#form input,#examples button'
+        ).forEach(e => e.disabled = false);
+    }
+}
+
+
+$('form').addEventListener(
+    'submit',
+    e => {
+        e.preventDefault();
+        analyse();
+    }
+);
+
+
+$('clear').onclick = () => {
+
+    $('form').reset();
+
+    count();
+    resetResult();
+};
+
+
+// =============================================
+// БАЗА ДАННЫХ
+// =============================================
+
+async function databasePage() {
+
+    try {
+
+        const d = await request('/api/database');
+
+        $('dbStats').replaceChildren(
+
+            stat(
+                'Заболевания',
+                d.counts.diseases,
+                'Каталог OWL'
+            ),
+
+            stat(
+                'Признаки',
+                d.counts.symptoms,
+                'Справочник'
+            ),
+
+            stat(
+                'Правила',
+                d.counts.rules,
+                'R1–R10'
+            ),
+
+            stat(
+                'Записей в исследовании',
+                d.records.toLocaleString('ru-RU'),
+                'Сумма агрегированных групп'
+            )
+        );
+
+        $('dbDiseases').replaceChildren();
+
+        for (const x of d.diseases) {
+
+            tableRow(
+                $('dbDiseases'),
+                [
+                    x.name,
+                    x.rule_count,
+                    x.description,
+                    ''
+                ]
+            );
+
+            const a = el('a', 'Источник ↗');
+
+            a.href = x.source;
+            a.target = '_blank';
+            a.rel = 'noopener';
+
+            $('dbDiseases')
+                .lastElementChild
+                .lastElementChild
+                .append(a);
+        }
+
+        $('dbNote').textContent = d.records
+            ? 'Первые 40 агрегированных групп исторического набора.'
+            : 'Датасет пока не импортирован. '
+                + 'Запустите train_research.py в терминале.';
+
+        $('dbRows').replaceChildren();
+
+        for (const x of d.preview) {
+
+            tableRow(
+                $('dbRows'),
+
+                [
+                    x.split,
+                    x.test_date,
+                    x.cough,
+                    x.fever,
+                    x.sore_throat,
+                    x.shortness_of_breath,
+                    x.head_ache,
+                    x.target ? 'Полож.' : 'Отриц.',
+                    x.n
+                ]
+            );
+        }
+
+    } catch (e) {
+
+        $('dbNote').textContent = e.message;
+    }
+}
+
+
+// =============================================
+// МАШИННОЕ ОБУЧЕНИЕ
+// =============================================
+
+async function researchPage() {
+
+    const root = $('researchBody');
+
+    root.replaceChildren(
+        el('div', 'Загрузка…', 'card')
+    );
+
+    try {
+
+        const d = await request('/api/research');
+
+        root.replaceChildren();
+
+        if (d.status !== 'trained') {
+
+            const c = el(
+                'div',
+                undefined,
+                'card'
+            );
+
+            c.append(
+                el('h2', 'Модели ещё не обучены'),
+
+                el(
+                    'p',
+                    'Запустите train_research.py в терминале.'
+                )
+            );
+
+            root.append(c);
+
+            return;
+        }
+
+        const balanced =
+            d.experiment ===
+            'balanced_weights_temporal_validation';
+
+
+        // Характеристики датасета
+
+        const g = el(
+            'div',
+            undefined,
+            'grid stats research-stats'
+        );
+
+        g.append(
+
+            stat(
+                'Записи',
+                d.rows.toLocaleString('ru-RU'),
+                'После очистки'
+            ),
+
+            stat(
+                'Обучение',
+                d.train.toLocaleString('ru-RU'),
+                d.train_start + ' — ' + d.train_end
+            )
+        );
+
+        if (d.validation !== undefined) {
+
+            g.append(
+                stat(
+                    'Валидация',
+                    d.validation.toLocaleString('ru-RU'),
+                    d.validation_start
+                        + ' — '
+                        + d.validation_end
+                )
+            );
+        }
+
+        g.append(
+
+            stat(
+                'Тест',
+                d.test.toLocaleString('ru-RU'),
+                d.test_start + ' — ' + d.test_end
+            ),
+
+            stat(
+                'Положительный класс',
+                d.test_positive.toLocaleString('ru-RU'),
+                'На тестовой выборке'
+            )
+        );
+
+        root.append(g);
+
+
+        // Таблица метрик
+
+        function metricTable(
+            title,
+            metrics,
+            threshold = false
+        ) {
+
+            const c = el(
+                'div',
+                undefined,
+                'card section-gap'
+            );
+
+            c.append(el('h2', title));
+
+            const t = el('table');
+            const h = el('thead');
+            const b = el('tbody');
+            const tr = el('tr');
+
+            const keys = [
+                'accuracy',
+                'balanced_accuracy',
+                'precision',
+                'recall',
+                'f1',
+                'roc_auc'
+            ];
+
+            const headers = [
+                'Модель',
+
+                ...(threshold
+                    ? ['Порог']
+                    : []),
+
+                'Accuracy',
+                'Balanced accuracy',
+                'Precision',
+                'Recall',
+                'F1',
+                'ROC-AUC'
+            ];
+
+            for (const x of headers) {
+
+                tr.append(
+                    el('th', x)
+                );
+            }
+
+            h.append(tr);
+            t.append(h, b);
+
+            for (const m of metrics) {
+
+                tableRow(
+                    b,
+                    [
+                        m.model,
+
+                        ...(threshold
+                            ? [
+                                m.threshold?.toFixed(4)
+                                    ?? '—'
+                            ]
+                            : []),
+
+                        ...keys.map(
+                            k => m[k].toFixed(4)
+                        )
+                    ]
+                );
+            }
+
+            const w = el(
+                'div',
+                undefined,
+                'wrap'
+            );
+
+            w.append(t);
+            c.append(w);
+
+            return c;
+        }
+
+
+        const c = metricTable(
+
+            balanced
+                ? 'Повторная оценка на отложенной выборке'
+                : 'Метрики отложенного теста',
+
+            d.metrics,
+            balanced
+        );
+
+        c.append(
+
+            el(
+                'p',
+                d.limitation,
+                'muted'
+            ),
+
+            el(
+                'p',
+                'Происхождение файла: ' + d.origin,
+                'muted'
+            )
+        );
+
+        root.append(c);
+
+
+        // Метрики валидационной выборки
+
+        if (d.validation_metrics?.length) {
+
+            root.append(
+
+                metricTable(
+                    'Метрики валидационной выборки',
+                    d.validation_metrics,
+                    true
+                )
+            );
+        }
+
+
+        // Сравнение до и после балансировки
+
+        if (d.before_balance_metrics?.length) {
+
+            const compare = el(
+                'div',
+                undefined,
+                'card section-gap'
+            );
+
+            compare.append(
+
+                el(
+                    'h2',
+                    'Сравнение экспериментов: '
+                    + 'до и после балансировки'
+                ),
+
+                el(
+                    'p',
+                    'Одна и та же тестовая выборка; '
+                    + 'изменены веса классов, '
+                    + 'обучающий период и порог.'
+                )
+            );
+
+            const t = el('table');
+
+            tableRow(
+                t,
+                [
+                    'Модель',
+                    'Метрика',
+                    'До',
+                    'После'
+                ]
+            );
+
+            const metrics = [
+                ['accuracy', 'Accuracy'],
+                ['balanced_accuracy', 'Balanced accuracy'],
+                ['precision', 'Precision'],
+                ['recall', 'Recall'],
+                ['f1', 'F1'],
+                ['roc_auc', 'ROC-AUC']
+            ];
+
+            for (const m of d.metrics) {
+
+                const prev =
+                    d.before_balance_metrics.find(
+                        x => x.model === m.model
+                    );
+
+                if (prev && m.model !== 'Baseline') {
+
+                    for (const [k, n] of metrics) {
+
+                        tableRow(
+                            t,
+                            [
+                                m.model,
+                                n,
+                                prev[k].toFixed(4),
+                                m[k].toFixed(4)
+                            ]
+                        );
+                    }
+                }
+            }
+
+            const w = el(
+                'div',
+                undefined,
+                'wrap'
+            );
+
+            w.append(t);
+            compare.append(w);
+            root.append(compare);
+        }
+
+
+        // Диаграммы F1 и ROC-AUC
+
+        const bars = el(
+            'div',
+            undefined,
+            'card section-gap'
+        );
+
+        bars.append(
+
+            el(
+                'h2',
+                'Сравнение моделей · F1 и ROC-AUC'
+            )
+        );
+
+        for (const m of d.metrics) {
+
+            for (const k of ['f1', 'roc_auc']) {
+
+                const box = el(
+                    'div',
+                    undefined,
+                    'score'
+                );
+
+                const label = el(
+                    'div',
+                    undefined,
+                    'spread'
+                );
+
+                const track = el(
+                    'div',
+                    undefined,
+                    'track'
+                );
+
+                const fill = el(
+                    'div',
+                    undefined,
+                    'fill'
+                );
+
+                label.append(
+
+                    el(
+                        'span',
+                        m.model + ' · '
+                        + (
+                            k === 'f1'
+                                ? 'F1'
+                                : 'ROC-AUC'
+                        )
+                    ),
+
+                    el(
+                        'strong',
+                        m[k].toFixed(4)
+                    )
+                );
+
+                fill.style.width =
+                    m[k] * 100 + '%';
+
+                if (k === 'f1') {
+
+                    fill.style.background =
+                        'var(--accent)';
+                }
+
+                track.append(fill);
+
+                box.append(label, track);
+                bars.append(box);
+            }
+        }
+
+        root.append(bars);
+
+
+        // Цветные матрицы ошибок
+
+        const grid = el(
+            'div',
+            undefined,
+            'grid two section-gap'
+        );
+
+        for (const m of d.metrics) {
+
+            const a = el(
+                'div',
+                undefined,
+                'card'
+            );
+
+            a.append(
+                el(
+                    'h3',
+                    m.model + ' · Матрица ошибок'
+                )
+            );
+
+            const t = el(
+                'table',
+                undefined,
+                'heat'
+            );
+
+            tableRow(
+                t,
+                [
+                    'Факт / прогноз',
+                    'Отриц.',
+                    'Полож.'
+                ]
+            );
+
+            for (let i = 0; i < 2; i++) {
+
+                tableRow(
+                    t,
+                    [
+                        i ? 'Полож.' : 'Отриц.',
+                        ...m.confusion[i]
+                    ]
+                );
+
+                const cells =
+                    t.lastElementChild.children;
+
+                const total =
+                    m.confusion[i].reduce(
+                        (x, y) => x + y,
+                        0
+                    );
+
+                for (let j = 0; j < 2; j++) {
+
+                    const v = m.confusion[i][j];
+
+                    const alpha =
+                        0.10
+                        + 0.48 * (
+                            total ? v / total : 0
+                        );
+
+                    cells[j + 1].style.background =
+                        i === j
+                            ? `rgba(51,213,186,${alpha})`
+                            : `rgba(227,151,88,${alpha})`;
+
+                    cells[j + 1].title = total
+
+                        ? (100 * v / total).toFixed(2)
+                            + '% фактического класса'
+
+                        : '—';
+                }
+            }
+
+            a.append(t);
+            grid.append(a);
+        }
+
+        root.append(grid);
+
+
+        // Архитектура нейронной сети MLP
+
+        const arch = el(
+            'div',
+            undefined,
+            'card section-gap'
+        );
+
+        arch.append(
+
+            el(
+                'h2',
+                'Архитектура MLP'
+            ),
+
+            el(
+                'p',
+                'Входы: '
+                + d.features.join(', ')
+                + ' · '
+                + d.mlp_iterations
+                + ' итераций'
+            )
+        );
+
+        const flow = el(
+            'div',
+            undefined,
+            'ml-flow'
+        );
+
+        const layers = [
+            '5 входов',
+            '16 нейронов · ReLU',
+            '8 нейронов · ReLU',
+            '1 выход · sigmoid'
+        ];
+
+        for (const [i, n] of layers.entries()) {
+
+            if (i) {
+
+                flow.append(
+                    el('span', '→', 'arrow')
+                );
+            }
+
+            flow.append(
+                el('div', n, 'ml-node')
+            );
+        }
+
+        arch.append(flow);
+        root.append(arch);
+
+
+        // График функции потерь
+
+        const loss = el(
+            'div',
+            undefined,
+            'card section-gap'
+        );
+
+        loss.append(
+            el(
+                'h2',
+                'Кривая функции потерь MLP'
+            )
+        );
+
+        const values = d.mlp_loss_curve;
+
+        if (
+            Array.isArray(values)
+            && values.length > 1
+            && values.every(Number.isFinite)
+        ) {
+
+            const svg = document.createElementNS(
+                'http://www.w3.org/2000/svg',
+                'svg'
+            );
+
+            svg.setAttribute(
+                'viewBox',
+                '0 0 640 230'
+            );
+
+            svg.setAttribute(
+                'role',
+                'img'
+            );
+
+            svg.setAttribute(
+                'aria-label',
+                'Значение функции потерь по итерациям'
+            );
+
+            const lo = Math.min(...values);
+            const hi = Math.max(...values);
+            const span = hi - lo || 1;
+
+
+            function mark(tag, attrs, txt) {
+
+                const x = document.createElementNS(
+                    svg.namespaceURI,
+                    tag
+                );
+
+                for (
+                    const [k, v]
+                    of Object.entries(attrs)
+                ) {
+
+                    x.setAttribute(k, v);
+                }
+
+                if (txt !== undefined) {
+
+                    x.textContent = txt;
+                }
+
+                svg.append(x);
+            }
+
+
+            // Горизонтальные линии графика
+
+            for (let i = 0; i <= 4; i++) {
+
+                const y = 20 + 42 * i;
+
+                mark(
+                    'line',
+                    {
+                        x1: 55,
+                        x2: 620,
+                        y1: y,
+                        y2: y,
+                        stroke: '#31445a',
+                        'stroke-dasharray': '4 4'
+                    }
+                );
+
+                mark(
+                    'text',
+                    {
+                        x: 49,
+                        y: y + 4,
+                        fill: '#9aafc7',
+                        'text-anchor': 'end',
+                        'font-size': 11
+                    },
+
+                    (
+                        hi - span * i / 4
+                    ).toFixed(4)
+                );
+            }
+
+
+            // Линия функции потерь
+
+            const points = values.map(
+                (v, i) => {
+
+                    const x =
+                        55
+                        + 565 * i
+                        / (values.length - 1);
+
+                    const y =
+                        20
+                        + 168 * (hi - v)
+                        / span;
+
+                    return `${x},${y}`;
+                }
+
+            ).join(' ');
+
+            mark(
+                'polyline',
+                {
+                    points: points,
+                    fill: 'none',
+                    stroke: '#51d5ba',
+                    'stroke-width': 3
+                }
+            );
+
+
+            // Подписи оси X
+
+            mark(
+                'text',
+                {
+                    x: 55,
+                    y: 205,
+                    fill: '#9aafc7',
+                    'font-size': 11
+                },
+                '1'
+            );
+
+            mark(
+                'text',
+                {
+                    x: 620,
+                    y: 205,
+                    fill: '#9aafc7',
+                    'text-anchor': 'end',
+                    'font-size': 11
+                },
+                String(values.length)
+            );
+
+            mark(
+                'text',
+                {
+                    x: 337,
+                    y: 225,
+                    fill: '#9aafc7',
+                    'text-anchor': 'middle',
+                    'font-size': 11
+                },
+                'Итерация'
+            );
+
+            loss.append(
+
+                svg,
+
+                el(
+                    'p',
+                    'История обучающей функции потерь '
+                    + 'из сохранённой модели; '
+                    + 'это не метрика клинического качества.'
+                )
+            );
+
+        } else {
+
+            loss.append(
+
+                el(
+                    'p',
+                    'История пока не экспортирована. '
+                    + 'Выполните export_loss.py '
+                    + 'для сохранённой локальной модели.'
+                )
+            );
+        }
+
+        root.append(loss);
+
+    } catch (e) {
+
+        root.replaceChildren(
+            el('div', e.message, 'card')
+        );
+    }
+}
+
+
+// =============================================
+// ИСПЫТАНИЯ
+// =============================================
+
+async function tests() {
+
+    try {
+
+        const d = await request('/api/tests');
+
+        const r = d.desktop;
+        const root = $('tests');
+
+        root.replaceChildren();
+
+        const g = el(
+            'div',
+            undefined,
+            'grid stats'
+        );
+
+        g.append(
+
+            stat(
+                'Сценарии Tkinter',
+                r.passed + '/' + (r.passed + r.failed),
+                'Отчёт исходного интерфейса'
+            ),
+
+            stat(
+                'Комбинации',
+                r.exhaustive.total
+                    - r.exhaustive.mismatches
+                    + '/'
+                    + r.exhaustive.total,
+
+                'Сверка с эталонной логикой'
+            ),
+
+            stat(
+                'Расхождения',
+                r.exhaustive.mismatches,
+                'Искусственные данные'
+            ),
+
+            stat(
+                'Веб-API',
+                d.web
+                    ? d.web.passed + '/' + d.web.total
+                    : '—',
+
+                d.web
+                    ? 'Отдельные проверки'
+                    : 'Отчёт ещё не сформирован'
+            )
+        );
+
+        const c = el(
+            'div',
+            undefined,
+            'card'
+        );
+
+        c.append(
+
+            el(
+                'h2',
+                'Протокол испытаний'
+            ),
+
+            el(
+                'p',
+                'Среда исходного отчёта: '
+                + r.environment.platform
+                + ' · Python '
+                + r.environment.python
+            )
+        );
+
+        for (const t of r.cases) {
+
+            const row = el(
+                'div',
+                undefined,
+                'test-row'
+            );
+
+            row.append(
+
+                el(
+                    'span',
+                    t.id + ' · ' + t.name
+                ),
+
+                el(
+                    'strong',
+                    t.status,
+                    t.status === 'Pass'
+                        ? 'green'
+                        : ''
+                )
+            );
+
+            c.append(row);
+        }
+
+        if (d.web) {
+
+            c.append(
+                el(
+                    'h2',
+                    'Проверки HTTP API',
+                    'section-gap'
+                )
+            );
+
+            for (const t of d.web.cases) {
+
+                const row = el(
+                    'div',
+                    undefined,
+                    'test-row'
+                );
+
+                row.append(
+
+                    el('span', t.name),
+
+                    el(
+                        'strong',
+                        t.status,
+                        t.status === 'Pass'
+                            ? 'green'
+                            : ''
+                    )
+                );
+
+                c.append(row);
+            }
+        }
+
+        c.append(
+            el(
+                'p',
+                'Проверяется реализация правил, '
+                + 'не клиническая точность.',
+                'muted'
+            )
+        );
+
+        root.append(g, c);
+
+    } catch (e) {
+
+        $('tests').textContent = e.message;
+    }
+}
+
+
+// =============================================
+// НАВИГАЦИЯ
+// =============================================
+
+for (
+    const btn
+    of document.querySelectorAll('nav button')
+) {
+
+    btn.onclick = () => {
+
+        document.querySelectorAll(
+            'nav button,.page'
+        ).forEach(
+            x => x.classList.remove('active')
+        );
+
+        btn.classList.add('active');
+
+        $(btn.dataset.page)
+            .classList.add('active');
+
+        window.scrollTo(0, 0);
+
+        if (btn.dataset.page === 'testing') {
+
+            tests();
+        }
+
+        if (btn.dataset.page === 'database') {
+
+            databasePage();
+        }
+
+        if (btn.dataset.page === 'research') {
+
+            researchPage();
+        }
+    };
+}
+
+
+// =============================================
+// ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+// =============================================
+
+async function init() {
+
+    try {
+
+        info = await request('/api/info');
+
+
+        // Загрузка признаков из базы знаний
+
+        for (const s of info.symptoms) {
+
+            const l = el(
+                'label',
+                undefined,
+                'sym'
+            );
+
+            const i =
+                document.createElement('input');
+
+            i.type = 'checkbox';
+            i.value = s.id;
+            i.onchange = count;
+
+            l.append(
+                i,
+                el('span', s.label)
+            );
+
+            $('symptoms').append(l);
+        }
+
+
+        // Демонстрационные сценарии
+
+        for (const ex of info.examples.slice(1)) {
+
+            const b = el(
+                'button',
+                ex.name,
+                'btn'
+            );
+
+            b.type = 'button';
+
+            b.onclick = () => {
+
+                $('temperature').value =
+                    ex.temperature;
+
+                document.querySelectorAll(
+                    '#symptoms input'
+                ).forEach(
+
+                    i => i.checked =
+                        ex.selected.includes(i.value)
+                );
+
+                count();
+                analyse();
+            };
+
+            $('examples').append(b);
+        }
+
+
+        // Общая статистика
+
+        const s = info.statistics;
+
+        $('stats').append(
+
+            stat(
+                'Категории',
+                s.categories,
+                'Учебная классификация'
+            ),
+
+            stat(
+                'Входные признаки',
+                s.features,
+                'Температура + 8 симптомов'
+            ),
+
+            stat(
+                'Правила',
+                s.rules,
+                'R1–R10'
+            ),
+
+            stat(
+                'Классы OWL',
+                s.classes,
+                'Онтологическая модель'
+            )
+        );
+
+
+        // Статистика онтологии
+
+        $('knowledgeStats').append(
+
+            stat(
+                'Классы',
+                s.classes,
+                'OWL'
+            ),
+
+            stat(
+                'Объектные свойства',
+                s.object_properties,
+                'Object properties'
+            ),
+
+            stat(
+                'Свойства данных',
+                s.data_properties,
+                'Data properties'
+            ),
+
+            stat(
+                'Связи правил',
+                s.rule_feature_links,
+                'Правило — признак'
+            )
+        );
+
+
+        // Формирование таблицы правил
+
+        for (const r of info.rules) {
+
+            const tr = el('tr');
+
+            for (
+                const v of [
+                    r.code,
+                    r.title || 'Служебное',
+                    r.condition,
+                    r.weight ?? '—'
+                ]
+            ) {
+
+                tr.append(el('td', v));
+            }
+
+            $('rules').append(tr);
+        }
+
+        $('status').textContent =
+            '● База знаний загружена';
+
+        count();
+
+    } catch (e) {
+
+        $('status').textContent =
+            'Ошибка подключения';
+
+        $('error').textContent =
+            e.message;
+    }
+}
+
+init();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+{
+  "status": "trained",
+  "experiment": "balanced_weights_temporal_validation",
+  "source": "https://github.com/nshomron/covidpred",
+  "paper": "https://doi.org/10.1038/s41746-020-00372-6",
+  "file_sha256": "671ba95d09f3bca5023f455d7190aa06284b45370f6ff27fe6ca0c43ea43218b",
+  "origin": "https://raw.githubusercontent.com/nshomron/covidpred/master/data/corona_tested_individuals_ver_006.english.csv.zip",
+  "original_rows": 278848,
+  "rows": 274702,
+  "excluded": 4146,
+  "features": [
+    "Кашель",
+    "Лихорадка (бинарная)",
+    "Боль в горле",
+    "Одышка",
+    "Головная боль"
+  ],
+  "metrics": [
+    {
+      "model": "Baseline",
+      "threshold": 0.5,
+      "accuracy": 0.9785903029558164,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "confusion": [
+        [
+          79623,
+          0
+        ],
+        [
+          1742,
+          0
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.563178516319112,
+      "accuracy": 0.8814109260738647,
+      "balanced_accuracy": 0.6126189198746048,
+      "precision": 0.063775791680459,
+      "recall": 0.33180252583237657,
+      "f1": 0.10698750578435909,
+      "roc_auc": 0.6136050646420972,
+      "confusion": [
+        [
+          71138,
+          8485
+        ],
+        [
+          1164,
+          578
+        ]
+      ]
+    },
+    {
+      "model": "MLP",
+      "threshold": 0.5468805796023587,
+      "accuracy": 0.8814109260738647,
+      "balanced_accuracy": 0.6126189198746048,
+      "precision": 0.063775791680459,
+      "recall": 0.33180252583237657,
+      "f1": 0.10698750578435909,
+      "roc_auc": 0.6136050790613683,
+      "confusion": [
+        [
+          71138,
+          8485
+        ],
+        [
+          1164,
+          578
+        ]
+      ]
+    }
+  ],
+  "validation_metrics": [
+    {
+      "model": "Baseline",
+      "threshold": 0.5,
+      "accuracy": 0.9619721350404358,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5,
+      "confusion": [
+        [
+          57929,
+          0
+        ],
+        [
+          2290,
+          0
+        ]
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.563178516319112,
+      "accuracy": 0.8000298908982215,
+      "balanced_accuracy": 0.6502830561820859,
+      "precision": 0.09325992659325992,
+      "recall": 0.4882096069868996,
+      "f1": 0.15660456646589158,
+      "roc_auc": 0.6574330676288643,
+      "confusion": [
+        [
+          47059,
+          10870
+        ],
+        [
+          1172,
+          1118
+        ]
+      ]
+    },
+    {
+      "model": "MLP",
+      "threshold": 0.5468805796023587,
+      "accuracy": 0.8000298908982215,
+      "balanced_accuracy": 0.6502830561820859,
+      "precision": 0.09325992659325992,
+      "recall": 0.4882096069868996,
+      "f1": 0.15660456646589158,
+      "roc_auc": 0.6574333766956553,
+      "confusion": [
+        [
+          47059,
+          10870
+        ],
+        [
+          1172,
+          1118
+        ]
+      ]
+    }
+  ],
+  "thresholds": {
+    "Baseline": 0.5,
+    "Random Forest": 0.563178516319112,
+    "MLP": 0.5468805796023587
+  },
+  "mlp_iterations": 19,
+  "mlp_architecture": "5 → 16 → 8 → 1",
+  "limitation": "Историческая бинарная классификация COVID-19; не классифицирует ОРВИ, грипп или ангину. Повторный исследовательский эксперимент: исходный тест уже изучался. Клиническая валидация отсутствует. Порог выбран только на валидации; веса рассчитаны только на обучении.",
+  "train": 133118,
+  "train_positive": 10662,
+  "train_start": "2020-03-11",
+  "train_end": "2020-04-11",
+  "validation": 60219,
+  "validation_positive": 2290,
+  "validation_start": "2020-04-12",
+  "validation_end": "2020-04-19",
+  "test": 81365,
+  "test_positive": 1742,
+  "test_start": "2020-04-20",
+  "test_end": "2020-04-30"
+}

@@ -1,0 +1,25 @@
+test_bad_temperature (__main__.WebTests.test_bad_temperature) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "POST /api/analyse HTTP/1.1" 400 -
+ok
+test_diagram (__main__.WebTests.test_diagram) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "GET /ontology.png HTTP/1.1" 200 -
+ok
+test_example (__main__.WebTests.test_example) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "POST /api/analyse HTTP/1.1" 200 -
+ok
+test_index (__main__.WebTests.test_index) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "GET / HTTP/1.1" 200 -
+ok
+test_info (__main__.WebTests.test_info) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "GET /api/info HTTP/1.1" 200 -
+ok
+test_no_match (__main__.WebTests.test_no_match) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "POST /api/analyse HTTP/1.1" 200 -
+ok
+test_not_found (__main__.WebTests.test_not_found) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "GET /unknown HTTP/1.1" 404 -
+ok
+test_reports (__main__.WebTests.test_reports) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "GET /api/tests HTTP/1.1" 200 -
+ok
+test_tie (__main__.WebTests.test_tie) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "POST /api/analyse HTTP/1.1" 200 -
+ok
+test_unknown_symptom (__main__.WebTests.test_unknown_symptom) ... 127.0.0.1 - - [30/Nov/2026 23:55:07] "POST /api/analyse HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.693s
+
+OK

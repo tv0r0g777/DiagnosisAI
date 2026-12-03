@@ -1,0 +1,48 @@
+{
+  "total": 10,
+  "passed": 10,
+  "cases": [
+    {
+      "name": "test_bad_temperature",
+      "status": "Pass"
+    },
+    {
+      "name": "test_diagram",
+      "status": "Pass"
+    },
+    {
+      "name": "test_example",
+      "status": "Pass"
+    },
+    {
+      "name": "test_index",
+      "status": "Pass"
+    },
+    {
+      "name": "test_info",
+      "status": "Pass"
+    },
+    {
+      "name": "test_no_match",
+      "status": "Pass"
+    },
+    {
+      "name": "test_not_found",
+      "status": "Pass"
+    },
+    {
+      "name": "test_reports",
+      "status": "Pass"
+    },
+    {
+      "name": "test_tie",
+      "status": "Pass"
+    },
+    {
+      "name": "test_unknown_symptom",
+      "status": "Pass"
+    }
+  ],
+  "platform": "Windows-10-10.0.19044-SP0",
+  "python": "3.12.10"
+}

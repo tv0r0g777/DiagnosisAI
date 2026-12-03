@@ -1,0 +1,135 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.19044-SP0",
+    "python": "3.12.10",
+    "tk": "8.6.15",
+    "rdflib": "7.5.0"
+  },
+  "synthetic_only": true,
+  "passed": 17,
+  "failed": 0,
+  "cases": [
+    {
+      "id": "TC-00",
+      "name": "Исходное окно",
+      "status": "Pass",
+      "actual": "Поле, 8 флажков, кнопки и предупреждение видимы."
+    },
+    {
+      "id": "TC-01",
+      "name": "Пустой набор",
+      "status": "Pass",
+      "actual": "R10: {}; правила []"
+    },
+    {
+      "id": "TC-02",
+      "name": "Кашель и насморк",
+      "status": "Pass",
+      "actual": "OK: {'ОРВИ': 1}; правила ['R1']"
+    },
+    {
+      "id": "TC-03",
+      "name": "Озноб и мышечная боль",
+      "status": "Pass",
+      "actual": "OK: {'Грипп': 2}; правила ['R3']"
+    },
+    {
+      "id": "TC-04",
+      "name": "Боль в горле",
+      "status": "Pass",
+      "actual": "OK: {'Ангина': 2}; правила ['R5']"
+    },
+    {
+      "id": "TC-05",
+      "name": "Кашель и потеря обоняния",
+      "status": "Pass",
+      "actual": "OK: {'COVID-19': 2}; правила ['R7']"
+    },
+    {
+      "id": "TC-06",
+      "name": "Равенство",
+      "status": "Pass",
+      "actual": "R9: {'COVID-19': 2, 'ОРВИ': 2}; правила ['R7', 'R1', 'R2']"
+    },
+    {
+      "id": "TC-07",
+      "name": "Нечисловая температура",
+      "status": "Pass",
+      "actual": "Введите температуру числом, например 36,6."
+    },
+    {
+      "id": "TC-08",
+      "name": "Температура вне диапазона",
+      "status": "Pass",
+      "actual": "Допустимый технический диапазон: от 30 до 45 °C."
+    },
+    {
+      "id": "TC-09",
+      "name": "Ниже порога",
+      "status": "Pass",
+      "actual": "R10: {}; правила []"
+    },
+    {
+      "id": "TC-10",
+      "name": "Ровно порог",
+      "status": "Pass",
+      "actual": "OK: {'Грипп': 2}; правила ['R3']"
+    },
+    {
+      "id": "TC-11",
+      "name": "Альтернатива R6",
+      "status": "Pass",
+      "actual": "OK: {'Ангина': 1}; правила ['R6']"
+    },
+    {
+      "id": "TC-12",
+      "name": "Пример ЛР3",
+      "status": "Pass",
+      "actual": "OK: {'COVID-19': 4, 'Грипп': 1}; правила ['R4', 'R7', 'R8']"
+    },
+    {
+      "id": "TC-13",
+      "name": "Пропущенная температура",
+      "status": "Pass",
+      "actual": "Введите температуру числом, например 36,6."
+    },
+    {
+      "id": "TC-14",
+      "name": "OWL и SPARQL",
+      "status": "Pass",
+      "actual": "{'classes': 10, 'object_properties': 7, 'data_properties': 10, 'rules': 10, 'categories': 4, 'features': 9, 'rule_feature_links': 25}"
+    },
+    {
+      "id": "TC-15",
+      "name": "Повторный расчёт",
+      "status": "Pass",
+      "actual": "ОРВИ → R10; старый вывод заменён."
+    },
+    {
+      "id": "TC-16",
+      "name": "Очистка",
+      "status": "Pass",
+      "actual": "Форма очищена."
+    }
+  ],
+  "exhaustive": {
+    "total": 512,
+    "mismatches": 0,
+    "details": [],
+    "status_counts": {
+      "R10": 205,
+      "OK": 248,
+      "R9": 59
+    },
+    "elapsed_ms": 19.756400026381016
+  },
+  "ontology": {
+    "classes": 10,
+    "object_properties": 7,
+    "data_properties": 10,
+    "rules": 10,
+    "categories": 4,
+    "features": 9,
+    "rule_feature_links": 25
+  }
+}
